@@ -5,3 +5,12 @@ In side of the componentConstruction method pellet will expose a handful of meth
 The isolatedConfig is passed to coordinator so the private data is accessible inside of coordinators. This lets your coordinators to access this data via this.isolatedConfig.  
 
 NOTE: in the browser the isolatedConfig is shared, because it is technically all the same request. On the server each request gets a new unique isolatedConfig.
+
+On the server the pipeline has access to:
+
+* http - isomorphic wrapper for handling the req/res i.e header, statusCode, redirect, and cookies
+* requestContext - this is a way for the server side code to add information that is passed to the client. This is useful if you need your isomorphic code to share a variable like geo location. The only way to determine the geo location is reverse lookup that can only be done on the server, so the server can add this information to the requestContext and it will be serialize to the client and make available in the pipeline and component. 
+* locales - the current targeted locale (the lang we need to render as)  
+* rootIsolator
+
+On the server side you can update this.abortRender to tell pellet to skip the react render. This is helpful if you need to send redirects or stop execution.
