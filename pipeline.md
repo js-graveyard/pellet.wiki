@@ -11,6 +11,5 @@ On the server the pipeline has access to:
 * http - isomorphic wrapper for handling the req/res i.e header, statusCode, redirect, and cookies
 * requestContext - this is a way for the server side code to add information that is passed to the client. This is useful if you need your isomorphic code to share a variable like geo location. The only way to determine the geo location is reverse lookup that can only be done on the server, so the server can add this information to the requestContext and it will be serialize to the client and make available in the pipeline and component. 
 * locales - the current targeted locale (the lang we need to render as)  
-* rootIsolator
 
 On the server side you can update this.abortRender to tell pellet to skip the react render. This is helpful if you need to send redirects or stop execution.
